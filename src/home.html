@@ -1,0 +1,93 @@
+  <section class="hero" aria-label="School highlights" aria-roledescription="carousel"
+    (pointerenter)="hovering.set($event.pointerType === 'mouse')" (pointerleave)="hovering.set(false)">
+    @let slide = slides[slideIndex()];
+    <div class="hero-photo" aria-hidden="true">
+      <img [src]="slide.photo.src" [style.object-position]="slide.photo.position" alt="" fetchpriority="high">
+    </div>
+    <div class="wrap hero-inner">
+      <div class="slide-copy" [attr.aria-live]="autoplay && !hovering() ? 'off' : 'polite'" aria-atomic="true">
+        <p class="eyebrow">Early Years · Primary · Middle School</p>
+        <h1>{{ slide.heading }}</h1>
+        <p>{{ slide.description }}</p>
+      </div>
+      <a class="button button-light" routerLink="/gallery">View gallery</a>
+      <a class="hero-link" routerLink="/" fragment="learning">Explore our programs</a>
+      <div class="slider-controls" aria-label="Slide controls">
+        <button class="slide-arrow" type="button" aria-label="Previous slide" (click)="moveSlide(-1)">‹</button>
+        @for (item of slides; track item.photo.src; let index = $index) {
+          <button type="button" [attr.aria-label]="'Show ' + item.photo.title + ' slide'"
+            [attr.aria-pressed]="index === slideIndex()" (click)="slideIndex.set(index)">
+            <span class="slide-dot" aria-hidden="true"></span>
+          </button>
+        }
+        <button class="slide-arrow" type="button" aria-label="Next slide" (click)="moveSlide(1)">›</button>
+      </div>
+    </div>
+  </section>
+  <section class="intro" id="about">
+    <div class="wrap life-inner">
+      <div>
+        <p class="eyebrow">About Champions World School</p>
+        <h2>How we teach</h2>
+      </div>
+      <p>Teachers give students time to investigate a question, discuss what they find, and try again. Classroom projects help students practice explaining their ideas and listening to different approaches.</p>
+    </div>
+    <div class="wrap director-profile">
+      <div class="director-portrait">Photo coming soon</div>
+      <div>
+        <h2>Meet the Director</h2>
+        @if (director().directorName) { <h3 style="color: #3E9DF0;">{{ director().directorName }}</h3> }
+        @if (director().directorBio) {
+          <p class="director-bio">{{ director().directorBio }}</p>
+        } @else if (!director().directorName) {
+          <p>The director’s profile will be added soon.</p>
+        }
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" id="learning">
+    <p class="eyebrow">Learning at Champions World School</p>
+    <h2>Find the right starting point.</h2>
+    <div class="programs">
+      @for (program of programs; track program.name) {
+        <article>
+          <p class="age">{{ program.ages }}</p>
+          <h3>{{ program.name }}</h3>
+          <p>{{ program.text }}</p>
+        </article>
+      }
+    </div>
+  </section>
+  <section class="school-life" id="school-life">
+    <div class="wrap life-inner">
+      <div>
+        <p class="eyebrow">School life</p>
+        <h2>Learning goes beyond the classroom.</h2>
+      </div>
+      <div>
+        <p>Students can try a new sport, make something in the art room, or work with classmates on a garden project. Activities give students time to discover what they enjoy and meet friends across year groups.</p>
+        <ul class="activities"><li>Arts and music</li><li>Sports and movement</li><li>Outdoor learning</li></ul>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section home-gallery" id="gallery" aria-labelledby="home-gallery-title">
+    <h2 id="home-gallery-title">Gallery</h2>
+    <app-gallery-slider></app-gallery-slider>
+  </section>
+  <section class="wrap section admissions" id="admissions">
+    <div>
+      <p class="eyebrow">Admissions</p>
+      <h2>Plan your application.</h2>
+      <ol class="admission-steps">
+        <li><strong>Ask about availability.</strong> Check which year group fits your child and whether places are available.</li>
+        <li><strong>Visit the school.</strong> See the classrooms and ask about the daily routine.</li>
+        <li><strong>Prepare your application.</strong> Gather recent reports and details about your child’s learning needs.</li>
+      </ol>
+    </div>
+    <div>
+      <h3 class="faq-heading">Frequently asked questions</h3>
+      @for (item of questions; track item.question) {
+        <details><summary>{{ item.question }}</summary><p>{{ item.answer }}</p></details>
+      }
+    </div>
+  </section>

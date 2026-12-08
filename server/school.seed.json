@@ -1,0 +1,15 @@
+{
+  "students": [],
+  "employees": [],
+  "inquiries": [],
+  "profile": {
+    "name": "Champions World School",
+    "principal": "",
+    "email": "",
+    "phone": "",
+    "address": "",
+    "website": "",
+    "directorName": "",
+    "directorBio": ""
+  }
+}

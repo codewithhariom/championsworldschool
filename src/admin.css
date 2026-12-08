@@ -1,0 +1,30 @@
+.admin { padding-block: 3rem 5rem; min-height: 70vh; }
+h1 { color: var(--forest); font-size: clamp(2.4rem, 6vw, 4.5rem); }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.45rem; margin-bottom: 1rem; }
+.modules, .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.modules { margin: 1.5rem 0; }
+button { border: 1px solid var(--line); border-radius: .35rem; background: white; color: var(--forest); padding: .5rem .8rem; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+.primary, [aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: white; }
+.danger, .error { color: #8f2626; }
+.feedback { color: var(--forest); }
+.panel { background: white; border: 1px solid var(--line); border-radius: .55rem; padding: clamp(1rem, 4vw, 2rem); }
+.panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+form { background: #f5f7f1; padding: 1rem; margin-top: 1.25rem; border-radius: .35rem; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin-bottom: 1rem; }
+label { display: grid; gap: .35rem; font-weight: 600; }
+input, textarea { width: 100%; padding: .55rem .7rem; border-radius: .3rem; border: 1px solid #a7b5a6; font: inherit; font-weight: 400; }
+.table-scroll { overflow-x: auto; margin-top: 1.25rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { border-bottom: 1px solid var(--line); padding: .7rem .5rem; overflow-wrap: anywhere; }
+th { color: var(--forest); }
+.empty { color: #45564b; }
+.login-panel { max-width: 34rem; margin-inline: auto; }
+.login-panel .fields { grid-template-columns: 1fr; }
+.login-panel .actions { align-items: center; gap: 1rem; }
+.inquiry { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; overflow-wrap: anywhere; }
+.inquiry h3, .inquiry p { margin: 0 0 .5rem; }
+.inquiry time { color: #45564b; font-size: .9rem; }
+.inquiry .inquiry-message { margin-top: .75rem; white-space: pre-wrap; }

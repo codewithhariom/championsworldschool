@@ -1,0 +1,35 @@
+<div class="gallery-sliders" aria-label="School photos" role="group">
+  @for (group of groups; track group.title) {
+    @let photo = group.photos[group.index()];
+    <section class="gallery-slider" [attr.aria-label]="group.title" aria-roledescription="carousel">
+      <h3>{{ group.title }}</h3>
+      @if (allowEnlarge()) {
+        <button class="gallery-enlarge" type="button" [attr.aria-label]="'Enlarge ' + photo.title"
+          (click)="enlarge(photo, viewer)">
+          <img class="gallery-photo" [src]="photo.src" alt="" [style.object-position]="photo.position" loading="lazy" decoding="async">
+          <span aria-hidden="true">⤢</span>
+        </button>
+      } @else {
+        <img class="gallery-photo" [src]="photo.src" [alt]="photo.alt" [style.object-position]="photo.position" loading="lazy" decoding="async">
+      }
+      <div class="gallery-slider-controls">
+        <button type="button" (click)="movePhoto(group, -1)" [attr.aria-label]="'Previous photo in ' + group.title">←</button>
+        <p aria-live="polite" aria-atomic="true">
+          <strong>{{ photo.title }}</strong>
+          <span>{{ group.index() + 1 }} of {{ group.photos.length }}</span>
+        </p>
+        <button type="button" (click)="movePhoto(group, 1)" [attr.aria-label]="'Next photo in ' + group.title">→</button>
+      </div>
+    </section>
+  }
+</div>
+
+<dialog #viewer class="gallery-viewer" aria-label="Enlarged gallery photo" (close)="enlargedPhoto.set(null)">
+  <div class="gallery-viewer-heading">
+    <strong>{{ enlargedPhoto()?.title }}</strong>
+    <button type="button" autofocus (click)="viewer.close()">Close</button>
+  </div>
+  @if (enlargedPhoto(); as photo) {
+    <img [src]="photo.src" [alt]="photo.alt">
+  }
+</dialog>

@@ -1,0 +1,104 @@
+<section class="wrap admin">
+  <div class="panel-heading">
+    <h1>School administration</h1>
+    <button type="button" [disabled]="busy()" (click)="signOut()">Sign out</button>
+  </div>
+  <div class="modules" aria-label="Admin modules" role="group">
+    @for (module of modules; track module.id) {
+      <button type="button" [attr.aria-pressed]="module.id === current().id" [disabled]="busy()"
+        (click)="open(module.id)">{{ module.label }}</button>
+    }
+  </div>
+
+  <section class="panel" [attr.aria-busy]="busy()">
+    <div class="panel-heading">
+      <h2>{{ current().label }}</h2>
+      @if (loaded() && managesRecords() && !editing()) {
+        <button type="button" class="primary" [disabled]="busy()" (click)="edit()">Add {{ current().singular }}</button>
+      }
+    </div>
+
+    @if (busy() && !loaded()) { <p role="status">Loading records…</p> }
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+    @if (feedback()) { <p class="feedback" role="status">{{ feedback() }}</p> }
+
+    @if (!loaded() && !busy()) {
+      <button type="button" (click)="open(current().id)">Retry</button>
+    }
+
+    @if (loaded() && editing()) {
+      <form (submit)="$event.preventDefault(); !busy() && save()">
+        @if (current().id !== 'profile') {
+          <h3>{{ draft['id'] ? 'Edit' : 'Add' }} {{ current().singular }}</h3>
+        }
+        <fieldset [disabled]="busy()">
+          <div class="fields">
+            @for (field of current().fields; track field.key) {
+              <label>
+                {{ field.label }}{{ field.required ? ' *' : '' }}
+                @if (field.multiline) {
+                  <textarea [name]="field.key" #input [value]="draft[field.key] || ''" (input)="draft[field.key] = input.value"
+                    [required]="field.required || false" rows="5" maxlength="3000"></textarea>
+                } @else {
+                  <input [name]="field.key" [type]="field.type || 'text'" #input [value]="draft[field.key] || ''" (input)="draft[field.key] = input.value"
+                    [required]="field.required || false" maxlength="500">
+                }
+              </label>
+            }
+          </div>
+          <div class="actions">
+            <button type="submit" class="primary">Save {{ current().singular }}</button>
+            @if (current().id !== 'profile') {
+              <button type="button" (click)="editing.set(false); error.set('')">Cancel</button>
+            }
+          </div>
+        </fieldset>
+      </form>
+    }
+
+    @if (loaded() && current().id === 'inquiries') {
+      @for (inquiry of records(); track inquiry['id']) {
+        <article class="inquiry">
+          <h3>{{ inquiry['subject'] }}</h3>
+          <p>{{ inquiry['name'] }} · <a [href]="'mailto:' + inquiry['email']">{{ inquiry['email'] }}</a></p>
+          <time [attr.datetime]="inquiry['receivedAt']">{{ inquiry['receivedAt'] | date:'medium' }}</time>
+          <p class="inquiry-message">{{ inquiry['message'] }}</p>
+        </article>
+      } @empty {
+        <p class="empty">No inquiries have been submitted.</p>
+      }
+    }
+
+    @if (loaded() && managesRecords()) {
+      @if (records().length === 0) {
+        <p class="empty">No {{ current().id === 'students' ? 'students' : 'employees' }} have been added.</p>
+      } @else {
+        <div class="table-scroll" tabindex="0" role="region" [attr.aria-label]="current().label">
+          <table [attr.aria-label]="current().label">
+            <thead><tr>
+              @for (field of current().fields; track field.key) {
+                <th scope="col">{{ field.label }}</th>
+              }
+              <th scope="col">Actions</th>
+            </tr></thead>
+            <tbody>
+              @for (record of records(); track record['id']) {
+                <tr>
+                  @for (field of current().fields; track field.key) {
+                    <td>{{ record[field.key] || '—' }}</td>
+                  }
+                  <td><div class="actions">
+                    <button type="button" [disabled]="busy() || editing()" (click)="edit(record)"
+                      [attr.aria-label]="'Edit ' + record['name']">Edit</button>
+                    <button type="button" class="danger" [disabled]="busy() || editing()" (click)="remove(record)"
+                      [attr.aria-label]="'Delete ' + record['name']">Delete</button>
+                  </div></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  </section>
+</section>

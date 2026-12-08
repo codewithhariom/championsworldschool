@@ -1,0 +1,49 @@
+<div id="top" aria-hidden="true"></div>
+<a class="skip" [routerLink]="[]" fragment="main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" routerLink="/" fragment="top" (click)="menuOpen.set(false)">
+      <img class="brand-logo" src="school-logo.png" width="96" height="64" alt="">
+      <span>Champions World <small>School</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="school-nav" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())">Menu</button>
+    <nav id="school-nav" aria-label="Main navigation" [class.open]="menuOpen()">
+      <a routerLink="/" fragment="about" (click)="menuOpen.set(false)">About</a>
+      <a routerLink="/" fragment="learning" (click)="menuOpen.set(false)">Academics</a>
+      <a routerLink="/" fragment="school-life" (click)="menuOpen.set(false)">School life</a>
+      <a routerLink="/gallery" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">Gallery</a>
+      <a routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">Contact Us</a>
+      <a class="button button-small" routerLink="/" fragment="admissions" (click)="menuOpen.set(false)">Admissions</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <router-outlet></router-outlet>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <a class="footer-brand" routerLink="/" fragment="top">
+        <img src="school-logo.png" width="72" height="48" alt="" loading="lazy">
+        <strong>Champions World School</strong>
+      </a>
+      @if (socialLinks.links().length) {
+        <nav class="footer-social" aria-label="Social media">
+          @for (link of socialLinks.links(); track link.key) {
+            <a [href]="link.url" target="_blank" rel="noopener noreferrer"
+              [attr.aria-label]="link.label" [title]="link.label">
+              <svg width="21" height="21" aria-hidden="true">
+                <use [attr.href]="'social-icons.svg#' + link.key"></use>
+              </svg>
+            </a>
+          }
+        </nav>
+      }
+    </div>
+    <div class="footer-links">
+      <a routerLink="/contact">Contact Us</a>
+      <a routerLink="/admin">Admin panel</a>
+      <a class="footer-top" [routerLink]="[]" fragment="top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
